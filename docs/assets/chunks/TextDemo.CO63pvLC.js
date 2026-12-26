@@ -1,0 +1,1 @@
+import{At as e,ct as t,dt as n,fn as r,pt as i}from"./framework.zJw6hBIo.js";import{on as a}from"./theme.BJssXePT.js";var o={class:`flex flex-col gap-4 rounded-xl border border-border p-6`},s=i({__name:`TextDemo`,setup(i){return(i,s)=>(e(),t(`div`,o,[n(r(a),{class:`h-4 w-full`}),n(r(a),{class:`h-4 w-3/4`}),n(r(a),{class:`h-4 w-1/2`})]))}});export{s as default};

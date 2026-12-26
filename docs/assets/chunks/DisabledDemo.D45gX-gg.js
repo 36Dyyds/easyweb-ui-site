@@ -1,0 +1,1 @@
+import{At as e,at as t,ct as n,dt as r,fn as i,pt as a}from"./framework.zJw6hBIo.js";import{Wt as o}from"./theme.BJssXePT.js";var s={class:`rounded-xl border border-border p-6`},c={class:`max-w-sm`},l=a({__name:`DisabledDemo`,setup(a){return(a,l)=>(e(),n(`div`,s,[t(`div`,c,[r(i(o),{"model-value":[50],disabled:``,ariaLabel:`禁用滑块示例`})])]))}});export{l as default};

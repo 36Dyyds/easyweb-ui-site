@@ -1,0 +1,1 @@
+import{At as e,ct as t,lt as n,n as r}from"./chunks/framework.zJw6hBIo.js";var i=JSON.parse(`{"title":"CLI","description":"","frontmatter":{},"headers":[],"relativePath":"guide/cli.md","filePath":"guide/cli.md"}`),a=r({name:`guide/cli.md`},[[`render`,function(r,i,a,o,s,c){return e(),t(`div`,null,[...i[0]||=[n("",28)]])}]]);export{i as __pageData,a as default};

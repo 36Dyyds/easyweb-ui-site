@@ -1,0 +1,1 @@
+import{At as e,ct as t,dt as n,fn as r,pt as i}from"./framework.zJw6hBIo.js";import{lt as a}from"./theme.BJssXePT.js";var o={class:`rounded-xl border border-border p-6`},s=i({__name:`DisabledDemo`,setup(i){return(i,s)=>(e(),t(`div`,o,[n(r(a),{disabled:``,class:`rounded-lg border border-border`})]))}});export{s as default};

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EasyWeb UI — 现代化 Vue 3 组件库</title>
+    <link rel="icon" type="image/png" href="/easyweb-ui-site/demo/logo.png" />
+    <script type="module" crossorigin src="/easyweb-ui-site/demo/assets/index-B1uD1bSJ.js"></script>
+    <link rel="modulepreload" crossorigin href="/easyweb-ui-site/demo/assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="/easyweb-ui-site/demo/assets/vendor-forms-D-mERRAr.js">
+    <link rel="modulepreload" crossorigin href="/easyweb-ui-site/demo/assets/vendor-reka-ui-CwLleK7B.js">
+    <link rel="modulepreload" crossorigin href="/easyweb-ui-site/demo/assets/vendor-icons-Dqxub4Ui.js">
+    <link rel="stylesheet" crossorigin href="/easyweb-ui-site/demo/assets/index-DN64LgVC.css">
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+      // 错误红条仅本地开发显示（P3-5）：生产环境把 error stack 直接渲染给访客属于信息暴露，
+      // 改为静默交给控制台；内联脚本拿不到 import.meta.env.DEV，用 hostname 判定同效
+      if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+        // 良性告警白名单：ResizeObserver 一帧内通知未交付完时抛错，下一帧会继续交付、布局
+        // 最终收敛（Chrome 确认可安全忽略）；demo 页几十个组件初始化互测尺寸常触发，
+        // 不拦会顶出误导性红条、掩盖真错。只阻断传播（红条/Vite overlay），
+        // 不 preventDefault —— 控制台仍保留记录便于调试。Chrome <92 旧文案一并兼容
+        const BENIGN_ERROR_MESSAGES = [
+          'ResizeObserver loop completed with undelivered notifications.',
+          'ResizeObserver loop limit exceeded',
+        ]
+        // 必须先于 showErr 注册：同一 target 的 listener 按注册顺序执行，
+        // stopImmediatePropagation 才能阻止后续红条 handler
+        window.addEventListener('error', (e) => {
+          if (e && BENIGN_ERROR_MESSAGES.indexOf(e.message) >= 0) {
+            e.stopImmediatePropagation()
+          }
+        })
+        const showErr = (label) => (e) => {
+          const p = document.createElement('pre')
+          p.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#fee2e2;color:#991b1b;padding:10px;font-size:12px;white-space:pre-wrap;margin:0;'
+          p.textContent = `${label}: ${e.error?.stack || e.message || e.reason}`
+          document.body.appendChild(p)
+        }
+        window.addEventListener('error', showErr('JS ERROR'))
+        window.addEventListener('unhandledrejection', showErr('PROMISE REJECTION'))
+      }
+    </script>
+  </body>
+</html>

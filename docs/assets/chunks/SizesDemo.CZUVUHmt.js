@@ -1,0 +1,1 @@
+import{At as e,ct as t,dt as n,fn as r,pt as i}from"./framework.zJw6hBIo.js";import{Mt as a}from"./theme.BJssXePT.js";var o={class:`flex items-center gap-6 rounded-xl border border-border p-6`},s=i({__name:`SizesDemo`,setup(i){return(i,s)=>(e(),t(`div`,o,[n(r(a),{size:`sm`}),n(r(a)),n(r(a),{size:`lg`})]))}});export{s as default};
