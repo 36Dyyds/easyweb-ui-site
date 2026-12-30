@@ -1,0 +1,1 @@
+import{ft as e,jt as t,lt as n,mt as r,pn as i}from"./framework.BfRJh4N2.js";import{Mt as a}from"./theme.Djt85E8E.js";var o={class:`flex items-center gap-6 rounded-xl border border-border p-6`},s=r({__name:`SizesDemo`,setup(r){return(r,s)=>(t(),n(`div`,o,[e(i(a),{size:`sm`}),e(i(a)),e(i(a),{size:`lg`})]))}});export{s as default};

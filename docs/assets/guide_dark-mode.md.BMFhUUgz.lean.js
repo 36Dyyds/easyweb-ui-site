@@ -1,0 +1,1 @@
+import{jt as e,lt as t,r,ut as n}from"./chunks/framework.BfRJh4N2.js";var i=JSON.parse(`{"title":"暗色模式详解","description":"","frontmatter":{},"headers":[],"relativePath":"guide/dark-mode.md","filePath":"guide/dark-mode.md"}`),a=r({name:`guide/dark-mode.md`},[[`render`,function(r,i,a,o,s,c){return e(),t(`div`,null,[...i[0]||=[n("",26)]])}]]);export{i as __pageData,a as default};

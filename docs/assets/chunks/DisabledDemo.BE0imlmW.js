@@ -1,0 +1,1 @@
+import{ft as e,jt as t,lt as n,mt as r,pn as i}from"./framework.BfRJh4N2.js";import{lt as a}from"./theme.Djt85E8E.js";var o={class:`rounded-xl border border-border p-6`},s=r({__name:`DisabledDemo`,setup(r){return(r,s)=>(t(),n(`div`,o,[e(i(a),{disabled:``,class:`rounded-lg border border-border`})]))}});export{s as default};

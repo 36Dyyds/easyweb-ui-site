@@ -1,0 +1,1 @@
+import{ft as e,jt as t,lt as n,mt as r,ot as i,pn as a}from"./framework.BfRJh4N2.js";import{Wt as o}from"./theme.Djt85E8E.js";var s={class:`rounded-xl border border-border p-6`},c={class:`max-w-sm`},l=r({__name:`DisabledDemo`,setup(r){return(r,l)=>(t(),n(`div`,s,[i(`div`,c,[e(a(o),{"model-value":[50],disabled:``,ariaLabel:`禁用滑块示例`})])]))}});export{l as default};

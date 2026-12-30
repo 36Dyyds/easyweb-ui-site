@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EasyWeb UI — 现代化 Vue 3 组件库</title>
+    <link rel="icon" type="image/png" href="/easyweb-ui-site/demo/logo.png" />
+    <!-- 启动画面防偏移（2026-12-29，两轮实测定稿）：必须与 app-shell.css 的滚动基线
+         「几何完全一致」——不仅同款 overflow-y/scrollbar-gutter，滚动条宽度也要同款
+         （Chromium 走 ::-webkit-scrollbar 定宽 10px、Firefox 走 thin），否则主题化样式
+         到达时 gutter 按 15px→10px 重算，视口变宽，fixed 居中的启动 logo 右移 2.5px
+         （首轮修复只带 overflow-y/gutter 仍留残偏移，用户实测抓到）。
+         注意勿在此声明 scrollbar-width（unlayered 会压过 app-shell 的 @supports
+         复位，禁用 webkit 自绘），定宽只走 ::-webkit-scrollbar -->
+    <style>html{scrollbar-gutter:stable;overflow-y:scroll}@supports selector(::-webkit-scrollbar){::-webkit-scrollbar{width:10px;height:10px}}@supports not selector(::-webkit-scrollbar){html{scrollbar-width:thin}}</style>
+    <script type="module" crossorigin src="/easyweb-ui-site/demo/assets/index-JO0dNC7v.js"></script>
+    <link rel="modulepreload" crossorigin href="/easyweb-ui-site/demo/assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="/easyweb-ui-site/demo/assets/vendor-forms-wRFdDKML.js">
+    <link rel="modulepreload" crossorigin href="/easyweb-ui-site/demo/assets/vendor-reka-ui-amA-bkKJ.js">
+    <link rel="modulepreload" crossorigin href="/easyweb-ui-site/demo/assets/vendor-icons-DJ4puKwT.js">
+    <link rel="stylesheet" crossorigin href="/easyweb-ui-site/demo/assets/index-nSiOBnK2.css">
+  </head>
+  <body>
+    <!-- 启动画面（App Shell，2026-12-29）：纯 HTML/CSS，HTML 解析即显示，覆盖「dev 编译
+         空窗 + 字体门控期」的白屏观感；reveal 时由 main.ts 移除，下方 3s 硬上限兜底
+         （门控异常也不永久卡屏）。配色为 tokens 近似值——启动瞬间样式表未就绪不能用
+         var()；本站初始恒为浅色（dark 为会话内切换，见 App.vue），无需暗色预判 -->
+    <div id="boot" aria-hidden="true">
+      <img src="/easyweb-ui-site/demo/logo.png" alt="" width="56" height="56" />
+      <div class="boot-bar"></div>
+    </div>
+    <style>#boot{z-index:9999;background:#fff;flex-direction:column;justify-content:center;align-items:center;gap:20px;display:flex;position:fixed;inset:0}#boot .boot-bar{background:#e4e4e7;border-radius:9999px;width:132px;height:3px;position:relative;overflow:hidden}#boot .boot-bar:after{content:"";border-radius:inherit;background:#2563eb;width:40%;animation:1s ease-in-out infinite boot-slide;position:absolute;top:0;bottom:0}@keyframes boot-slide{0%{left:-40%}to{left:100%}}@media (prefers-reduced-motion:reduce){#boot .boot-bar:after{animation:none;left:30%}}</style>
+    <noscript><style>#boot{display:none}</style></noscript>
+    <script>
+      // 兜底：无论字体门控是否执行，启动画面最多停留 3s
+      setTimeout(() => {
+        var boot = document.getElementById('boot')
+        if (boot) boot.remove()
+      }, 3000)
+    </script>
+    <div id="app"></div>
+    <script>
+      // 错误红条仅本地开发显示（P3-5）：生产环境把 error stack 直接渲染给访客属于信息暴露，
+      // 改为静默交给控制台；内联脚本拿不到 import.meta.env.DEV，用 hostname 判定同效
+      if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+        // 良性告警白名单：ResizeObserver 一帧内通知未交付完时抛错，下一帧会继续交付、布局
+        // 最终收敛（Chrome 确认可安全忽略）；demo 页几十个组件初始化互测尺寸常触发，
+        // 不拦会顶出误导性红条、掩盖真错。只阻断传播（红条/Vite overlay），
+        // 不 preventDefault —— 控制台仍保留记录便于调试。Chrome <92 旧文案一并兼容
+        const BENIGN_ERROR_MESSAGES = [
+          'ResizeObserver loop completed with undelivered notifications.',
+          'ResizeObserver loop limit exceeded',
+        ]
+        // 必须先于 showErr 注册：同一 target 的 listener 按注册顺序执行，
+        // stopImmediatePropagation 才能阻止后续红条 handler
+        window.addEventListener('error', (e) => {
+          if (e && BENIGN_ERROR_MESSAGES.indexOf(e.message) >= 0) {
+            e.stopImmediatePropagation()
+          }
+        })
+        const showErr = (label) => (e) => {
+          const p = document.createElement('pre')
+          p.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#fee2e2;color:#991b1b;padding:10px;font-size:12px;white-space:pre-wrap;margin:0;'
+          p.textContent = `${label}: ${e.error?.stack || e.message || e.reason}`
+          document.body.appendChild(p)
+        }
+        window.addEventListener('error', showErr('JS ERROR'))
+        window.addEventListener('unhandledrejection', showErr('PROMISE REJECTION'))
+      }
+    </script>
+  </body>
+</html>
